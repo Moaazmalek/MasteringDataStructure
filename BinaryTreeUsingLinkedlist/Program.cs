@@ -7,4 +7,4 @@ bt.Insert(70);
 bt.Insert(20);
 bt.Insert(100);
 
-bt.PreorderTraversal(bt.Root);
+bt.PreorderTraversal();

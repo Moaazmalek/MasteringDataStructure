@@ -5,7 +5,7 @@ namespace BinaryTreeUsingLinkedlist
     public class BinaryTree
     {
         private Node _root;
-        public Node Root { get { return _root; } }
+        //public Node Root { get { return _root; } }
         //private int _count;
         //public int Count => _count;
         public bool IsEmpty => _root == null;
@@ -17,9 +17,9 @@ namespace BinaryTreeUsingLinkedlist
             public Node(int data) => Data = data;
         }
 
-        public void Insert(int data)
+        public void Insert(int value)
         {
-            Node newNode = new(data);
+            Node newNode = new(value);
             if(IsEmpty)
             {
                 _root = newNode;
@@ -55,8 +55,9 @@ namespace BinaryTreeUsingLinkedlist
             }
            
         }   
-        public void InorderTraversal(Node current)
+        public void InorderTraversal()
         {
+            Node? current = _root;
             if (current != null)
             {
                 InorderTraversal(current.Left);
@@ -72,6 +73,20 @@ namespace BinaryTreeUsingLinkedlist
                 PostorderTraversal(current.Right);
                 Console.WriteLine($"[{current.Data }]");
             }
+        }
+        public bool Search(int value)
+        {
+            Node? current = _root;
+            while (current != null)
+            {
+                if (value == current.Data)
+                    return true;
+                if (value < current.Data)
+                    current = current.Left;
+                else
+                    current = current.Right;
+            }
+            return false;
         }
     }
 }
